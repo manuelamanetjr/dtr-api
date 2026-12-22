@@ -1,0 +1,12 @@
+# .htaccess
+# Rewrite  /dtr-api/employees         ->  /dtr-api/index.php?route=employees
+# Rewrite  /dtr-api/dtr?mode=week...  ->  /dtr-api/index.php?route=dtr&mode=week...
+
+RewriteEngine On
+
+# Only rewrite if the requested file/directory does NOT exist
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route everything through index.php, preserving query string (?mode=, ?employee_number=, etc.)
+RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
